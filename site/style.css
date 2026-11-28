@@ -44,3 +44,5 @@ footer a{color:var(--teal)}
 #ev-panel button:disabled{opacity:.55;cursor:default}
 #ev-summary{margin:10px 0}
 #ev-table{min-width:1370px}
+
+#team-lines .filters{margin-bottom:12px}

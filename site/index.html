@@ -44,6 +44,33 @@
       <p id="ev-summary" class="muted"></p>
       <div class="scroll" tabindex="0" aria-label="Расчёты EV"><table id="ev-table"></table></div>
     </details>
+    <details id="team-lines">
+      <summary>Командные линии</summary>
+      <div class="filters">
+        <label>Командный показатель <select id="team-stat">
+          <option value="">Все</option>
+          <option>Забитые двухочковые</option>
+          <option>Забитые трёхочковые</option>
+          <option>Подборы</option>
+          <option>Передачи</option>
+          <option>Фолы</option>
+        </select></label>
+        <label>Тип линии <select id="team-market">
+          <option value="">Все</option>
+          <option>Фактический исход</option>
+          <option>Общий тотал</option>
+          <option>Фора</option>
+          <option>Тотал команды</option>
+        </select></label>
+        <label>Букмекер <select id="team-source">
+          <option value="">Все</option>
+          <option>FONBET</option>
+          <option>БЕТСИТИ</option>
+        </select></label>
+      </div>
+      <div class="scroll" tabindex="0" aria-label="Таблица командных линий"><table id="team-table"></table></div>
+      <p id="team-count" class="muted"></p>
+    </details>
     <section aria-labelledby="preview-title">
       <div class="section-heading">
         <h2 id="preview-title">Тоталы игроков</h2>
@@ -59,7 +86,6 @@
             <option>Подборы</option>
             <option>Передачи</option>
             <option>Забитые трёхочковые</option>
-            <option>Забитые двухочковые</option>
           </select></label>
         </div>
       </div>
@@ -67,15 +93,10 @@
       <p id="count" class="muted"></p>
     </section>
     <details>
-      <summary>Командные линии</summary>
-      <div class="scroll" tabindex="0" aria-label="Форы и тоталы команд"><table id="team-table"></table></div>
-      <p id="team-count" class="muted"></p>
-    </details>
-    <details>
       <summary>Статус сбора по матчам</summary>
       <div class="scroll" tabindex="0" aria-label="Таблица статусов"><table id="statuses"></table></div>
     </details>
-    <footer><p>Ежедневный сбор запланирован на 14:00 по Екатеринбургу. Показано время последнего отчёта.</p>
+    <footer><p>Ежедневный сбор запланирован на 15:00 по Екатеринбургу. Показано время последнего отчёта.</p>
       <a id="manual" hidden>Ручной сбор для владельца</a></footer>
   </main>
 </body>

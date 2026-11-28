@@ -8,6 +8,9 @@ const download = document.querySelector("#download");
 const message = document.querySelector("#message");
 const source = document.querySelector("#source");
 const stat = document.querySelector("#stat");
+const teamStat = document.querySelector("#team-stat");
+const teamMarket = document.querySelector("#team-market");
+const teamSource = document.querySelector("#team-source");
 const number = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 let report;
 let manualReport = false;
@@ -42,8 +45,13 @@ function renderRows() {
   document.querySelector("#count").textContent = rows.length
     ? "Строк в таблице: " + rows.length
     : report ? "По выбранным фильтрам строк нет." : "";
+}
+
+function renderTeams() {
   const teams = (report?.teamRows || []).filter((r) =>
-    (!source.value || r[5] === source.value) && (!stat.value || r[7] === stat.value));
+    (!teamSource.value || r[5] === teamSource.value) &&
+    (!teamStat.value || r[7] === teamStat.value) &&
+    (!teamMarket.value || r[8] === teamMarket.value));
   table("#team-table", teamHeaders, teams.map(teamCells));
   document.querySelector("#team-count").textContent = teams.length ? "Строк в таблице: " + teams.length : "По выбранным фильтрам строк нет.";
 }
@@ -65,6 +73,7 @@ function show(result, manual = false) {
     manual.hidden = false;
   }
   renderRows();
+  renderTeams();
 }
 async function get(url, options) {
   const response = await fetch(url, options);
@@ -74,6 +83,7 @@ async function get(url, options) {
 }
 source.addEventListener("change", renderRows);
 stat.addEventListener("change", renderRows);
+for (const filter of [teamStat, teamMarket, teamSource]) filter.addEventListener("change", renderTeams);
 const initialLoad = new AbortController();
 const initialTimeout = setTimeout(() => initialLoad.abort(), 8000);
 get("./report.json", { cache: "no-cache", signal: initialLoad.signal })
